@@ -44,6 +44,28 @@
             YeuTuBe giữ nguyên 100% bố cục, tốc độ và thao tác vuốt quen thuộc bạn dùng hằng ngày. Không gắn thêm nút rối mắt, mở khoá sẵn phát nhạc nền khi tắt màn hình và kết nối mượt với Tivi trong phòng khách.
           </p>
 
+          <!-- IN-APP BROWSER (ZALO / MESSENGER / TIKTOK) AUTO-DETECT BANNER -->
+          <div class="inapp-alert" id="inapp-alert" hidden>
+            <div class="inapp-alert-head">
+              <span class="inapp-badge">Lưu ý trình duyệt Zalo / Messenger</span>
+              <strong id="inapp-alert-title">Trình duyệt trong Zalo chặn tải tệp cài đặt (.apk / .ipa)</strong>
+            </div>
+            <p class="inapp-alert-desc" id="inapp-alert-desc">
+              Để tải không bị báo <em>"Định dạng không được hỗ trợ"</em>, bạn bấm nút mở sang trình duyệt chính bên dưới (hoặc bấm dấu <strong>⋯</strong> góc trên bên phải → <strong>Mở bằng trình duyệt</strong>).
+            </p>
+            <div class="inapp-actions">
+              <a href="intent://tifoshop888-boop.github.io/yeutube/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=https%3A%2F%2Ftifoshop888-boop.github.io%2Fyeutube%2F;end" class="inapp-btn-primary" id="btn-open-chrome">
+                Mở ngay bằng Chrome
+              </a>
+              <button type="button" class="inapp-btn-copy" id="btn-copy-url">
+                Sao chép link để dán vào trình duyệt
+              </button>
+            </div>
+            <p class="inapp-dual-note" id="inapp-dual-note">
+              <strong>Lưu ý máy Xiaomi dùng 2 Zalo (Zalo Kép):</strong> Khi bấm mở trình duyệt từ Zalo Kép, máy sẽ mở <em>Chrome Kép</em> (có dấu vàng nhỏ ở góc) bị Xiaomi chặn cài APK. Hãy bấm <strong>Sao chép link</strong> rồi ra màn hình chính mở <strong>Chrome gốc</strong> (không có dấu vàng) để tải và cài nhé!
+            </p>
+          </div>
+
           <!-- DUAL-PLATFORM DOWNLOAD DOCK (ANDROID & IPHONE) -->
           <div class="download-dock" aria-label="Tải bộ cài đặt cho Android và iPhone">
             <div class="os-switcher" role="tablist" aria-label="Chọn hệ điều hành điện thoại">
@@ -266,6 +288,9 @@
               <div class="inline-tip">
                 <strong>Nếu máy hỏi quyền bảo mật:</strong> Bấm vào <em>Cài đặt</em> trên bảng thông báo rồi gạt bật nút <strong>Cho phép từ nguồn này</strong> (chỉ cần bật 1 lần đầu), sau đó bấm <strong>Cài đặt</strong>.
               </div>
+              <div class="inline-tip" style="margin-top:8px;">
+                <strong>Nếu tệp tải về hiện hình tờ giấy trắng, bấm vào không cài (Máy Xiaomi dùng 2 Zalo):</strong> Đó là do bạn đang tải bằng <em>Chrome Kép</em> (biểu tượng Chrome có dấu vàng nhỏ ở góc khi mở từ Zalo phụ). Hãy mở trang này bằng <strong>Chrome chính</strong> (không có dấu vàng) hoặc trình duyệt <strong>Brave</strong> để cài đặt bình thường.
+              </div>
             </div>
           </li>
 
@@ -398,6 +423,7 @@
           <div class="tab-panel active" id="tab-xiaomi" role="tabpanel">
             <h3>Thiết lập mượt 100% trên Xiaomi (MIUI &amp; HyperOS)</h3>
             <ul class="clean-list">
+              <li><strong>Tránh lỗi bấm vào file APK đã tải mà không hiện bảng Cài đặt:</strong> Nếu máy bạn bật <em>Ứng dụng kép (2 Zalo / 2 Chrome)</em>, tuyệt đối không tải từ <strong>Chrome Kép</strong> (biểu tượng có huy hiệu vàng ở góc dưới) vì Xiaomi khoá quyền cài đặt của không gian nhân bản (tệp sẽ hiện icon giấy trắng). Hãy dán link vào <strong>Chrome chính</strong> để tải và cài.</li>
               <li><strong>Giữ phát nhạc nền không bị ngắt sau 15 phút tắt màn hình:</strong> Nhấn giữ biểu tượng <strong>YeuTuBe</strong> ngoài màn hình → chọn <em>Thông tin ứng dụng (i) → Tiết kiệm pin</em> → chọn <strong>Không hạn chế</strong>. Làm tương tự cho ứng dụng <strong>MicroG Settings</strong>.</li>
               <li><strong>Khi bấm đăng nhập Gmail lần đầu:</strong> Nếu MicroG hỏi quyền <em>Hiển thị trên ứng dụng khác</em>, hãy gạt bật cho phép để cửa sổ xác thực Google mở lên mượt mà.</li>
             </ul>
@@ -473,6 +499,32 @@
       </div>
     </div>
   </footer>
+
+  <!-- IN-APP BROWSER GUIDE MODAL (ZALO / MESSENGER / TIKTOK) -->
+  <div class="inapp-modal-backdrop" id="inapp-modal" hidden role="dialog" aria-modal="true" aria-labelledby="inapp-modal-heading">
+    <div class="inapp-modal-card">
+      <div class="inapp-arrow-pointer" aria-hidden="true">↗ Bấm dấu ⋯ ở góc trên bên phải</div>
+      <h3 id="inapp-modal-heading">Mở ra trình duyệt ngoài để tải bộ cài</h3>
+      <p class="inapp-modal-text" id="inapp-modal-text">
+        Trình duyệt bên trong <strong>Zalo / Messenger</strong> chặn tải tệp cài đặt nên sẽ báo <em>"Định dạng không được hỗ trợ"</em>.
+      </p>
+      <ol class="inapp-steps" id="inapp-modal-steps">
+        <li>Bấm nút <strong>Mở ngay bằng Chrome</strong> bên dưới (hoặc chạm dấu <strong>⋯</strong> góc trên bên phải chọn <strong>Mở bằng trình duyệt</strong>).</li>
+        <li><strong>Nếu máy Xiaomi dùng 2 Zalo (Zalo Kép):</strong> Bấm <strong>Sao chép đường link</strong> rồi ra màn hình chính dán vào <strong>Chrome gốc</strong> (không có dấu vàng Ứng dụng kép ở góc) để cài đặt không bị chặn.</li>
+      </ol>
+      <div class="inapp-modal-btns">
+        <a href="intent://tifoshop888-boop.github.io/yeutube/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=https%3A%2F%2Ftifoshop888-boop.github.io%2Fyeutube%2F;end" class="inapp-btn-primary" id="modal-btn-chrome">
+          Mở ngay bằng Chrome
+        </a>
+        <button type="button" class="inapp-btn-copy" id="modal-btn-copy">
+          Sao chép đường link trang web
+        </button>
+        <button type="button" class="inapp-btn-close" id="modal-btn-close">
+          Đóng hướng dẫn
+        </button>
+      </div>
+    </div>
+  </div>
 
   <script src="./script.js"></script>
 </body>

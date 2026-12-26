@@ -113,8 +113,97 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Auto-select iPhone tab if visitor opens page from iPhone / iPad
-  if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+  const ua = navigator.userAgent || '';
+  const isIOS = /iPhone|iPad|iPod/i.test(ua);
+  const isAndroid = /Android/i.test(ua);
+  const isInAppBrowser = /Zalo|FBAN|FBAV|FB_IAB|Messenger|Instagram|BytedanceWebview|TikTok|Line\//i.test(ua);
+
+  if (isIOS) {
     selectOs('ios');
+  }
+
+  // Build dynamic Android Chrome intent URL matching current host
+  function buildChromeIntentUrl(targetUrl) {
+    try {
+      const parsed = new URL(targetUrl, window.location.href);
+      const cleanHostPath = parsed.host + parsed.pathname + parsed.search + parsed.hash;
+      return `intent://${cleanHostPath}#Intent;scheme=${parsed.protocol.replace(':', '')};package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(parsed.href)};end`;
+    } catch (_) {
+      return 'intent://tifoshop888-boop.github.io/yeutube/#Intent;scheme=https;package=com.android.chrome;end';
+    }
+  }
+
+  const pageChromeIntent = buildChromeIntentUrl(window.location.href);
+  const inappAlert = document.getElementById('inapp-alert');
+  const inappModal = document.getElementById('inapp-modal');
+  const btnOpenChrome = document.getElementById('btn-open-chrome');
+  const modalBtnChrome = document.getElementById('modal-btn-chrome');
+  const btnCopyUrl = document.getElementById('btn-copy-url');
+  const modalBtnCopy = document.getElementById('modal-btn-copy');
+  const modalBtnClose = document.getElementById('modal-btn-close');
+  const inappDualNote = document.getElementById('inapp-dual-note');
+  const inappAlertDesc = document.getElementById('inapp-alert-desc');
+  const inappModalSteps = document.getElementById('inapp-modal-steps');
+
+  if (btnOpenChrome) btnOpenChrome.href = pageChromeIntent;
+  if (modalBtnChrome) modalBtnChrome.href = pageChromeIntent;
+
+  if (isIOS) {
+    if (btnOpenChrome) btnOpenChrome.style.display = 'none';
+    if (modalBtnChrome) modalBtnChrome.style.display = 'none';
+    if (inappDualNote) inappDualNote.style.display = 'none';
+    if (inappAlertDesc) {
+      inappAlertDesc.innerHTML = 'Trên iPhone, bạn hãy bấm dấu <strong>⋯</strong> ở góc trên bên phải màn hình Zalo/Messenger → chọn <strong>Mở bằng Safari</strong> (hoặc bấm Sao chép link bên dưới rồi dán vào Safari) để tải tệp <code>.ipa</code>.';
+    }
+    if (inappModalSteps) {
+      inappModalSteps.innerHTML = '<li>Chạm vào biểu tượng <strong>⋯ (3 chấm)</strong> ở góc trên cùng bên phải màn hình.</li><li>Chọn <strong>Mở bằng trình duyệt / Mở bằng Safari</strong> để tải tệp <code>YeuTuBe-iOS.ipa</code>.</li>';
+    }
+  }
+
+  if (isInAppBrowser && inappAlert) {
+    inappAlert.hidden = false;
+  }
+
+  async function copyPageLink(buttonEl) {
+    const urlToCopy = window.location.href.split('#')[0];
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(urlToCopy);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = urlToCopy;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      if (buttonEl) {
+        const orig = buttonEl.textContent;
+        buttonEl.textContent = '✓ Đã sao chép link! Hãy dán vào Chrome/Safari chính';
+        setTimeout(() => { buttonEl.textContent = orig; }, 3500);
+      }
+    } catch (_) {
+      window.prompt('Sao chép đường link bên dưới:', urlToCopy);
+    }
+  }
+
+  if (btnCopyUrl) btnCopyUrl.addEventListener('click', () => copyPageLink(btnCopyUrl));
+  if (modalBtnCopy) modalBtnCopy.addEventListener('click', () => copyPageLink(modalBtnCopy));
+  if (modalBtnClose && inappModal) {
+    modalBtnClose.addEventListener('click', () => { inappModal.hidden = true; });
+    inappModal.addEventListener('click', (e) => {
+      if (e.target === inappModal) inappModal.hidden = true;
+    });
+  }
+
+  function guardInAppDownload(e) {
+    if (!isInAppBrowser) return false;
+    e.preventDefault();
+    if (inappModal) inappModal.hidden = false;
+    if (isAndroid) {
+      window.location.href = pageChromeIntent;
+    }
+    return true;
   }
 
   // Bind download URLs & visual feedback
@@ -126,28 +215,38 @@ document.addEventListener('DOMContentLoaded', () => {
   const statusIos = document.getElementById('status-ios');
 
   if (btnMicrog) {
+    btnMicrog.removeAttribute('download');
     btnMicrog.href = DOWNLOAD_URLS.microg;
-    btnMicrog.addEventListener('click', () => {
+    btnMicrog.addEventListener('click', (e) => {
+      if (guardInAppDownload(e)) return;
       btnMicrog.classList.add('downloaded');
       if (statusMicrog) statusMicrog.textContent = 'Đã chọn tệp 1 ✓';
     });
   }
   if (btnYeutube) {
+    btnYeutube.removeAttribute('download');
     btnYeutube.href = DOWNLOAD_URLS.yeutube;
-    btnYeutube.addEventListener('click', () => {
+    btnYeutube.addEventListener('click', (e) => {
+      if (guardInAppDownload(e)) return;
       btnYeutube.classList.add('downloaded');
       if (statusYeutube) statusYeutube.textContent = 'Đang tải YeuTuBe ✓';
     });
   }
   if (btnIos) {
+    btnIos.removeAttribute('download');
     btnIos.href = DOWNLOAD_URLS.iosIpa;
-    btnIos.addEventListener('click', () => {
+    btnIos.addEventListener('click', (e) => {
+      if (guardInAppDownload(e)) return;
       btnIos.classList.add('downloaded');
       if (statusIos) statusIos.textContent = 'Đang tải bản .IPA ✓';
     });
   }
   document.querySelectorAll('.inline-ipa-btn').forEach((el) => {
+    el.removeAttribute('download');
     el.href = DOWNLOAD_URLS.iosIpa;
+    el.addEventListener('click', (e) => {
+      guardInAppDownload(e);
+    });
   });
 
   // Interactive iOS Version Checker
