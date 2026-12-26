@@ -1,0 +1,6 @@
+downloads/
+server.js
+build-ios-icons.js
+node_modules/
+.DS_Store
+Thumbs.db

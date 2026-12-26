@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YeuTube - Ứng dụng xem Youtube không quảng cáo | TifoTeam</title>
+  <meta name="description" content="YeuTuBe là ứng dụng xem video không quảng cáo, giữ nguyên 100% giao diện quen thuộc, phát nhạc khi tắt màn hình cho Android (.apk) và iPhone TrollStore (.ipa). Sản phẩm viết bởi TifoTeam." />
+  <link rel="icon" type="image/png" href="./assets/app-icon-512.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand-link" aria-label="Trang chủ YeuTuBe">
+        <img src="./assets/header-dark.png" alt="YeuTuBe" class="brand-wordmark" />
+      </a>
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a href="#so-sanh">Điểm khác biệt</a>
+        <a href="#cai-dat">Cài Android</a>
+        <a href="#cai-dat-iphone">Cài iPhone (iOS)</a>
+        <a href="#xu-ly-loi">Mẹo xử lý</a>
+        <a href="#hoi-dap">Hỏi đáp</a>
+      </nav>
+      <a href="#tai-ve" class="nav-download-btn">Tải ứng dụng</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero-section" id="tai-ve">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="release-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Bản phát hành Android & iPhone (TrollStore) — Sản phẩm viết bởi TifoTeam</span>
+          </div>
+
+          <h1 class="hero-title">Xem trọn mọi video, không một giây quảng cáo chen ngang.</h1>
+
+          <p class="hero-lead">
+            YeuTuBe giữ nguyên 100% bố cục, tốc độ và thao tác vuốt quen thuộc bạn dùng hằng ngày. Không gắn thêm nút rối mắt, mở khoá sẵn phát nhạc nền khi tắt màn hình và kết nối mượt với Tivi trong phòng khách.
+          </p>
+
+          <!-- DUAL-PLATFORM DOWNLOAD DOCK (ANDROID & IPHONE) -->
+          <div class="download-dock" aria-label="Tải bộ cài đặt cho Android và iPhone">
+            <div class="os-switcher" role="tablist" aria-label="Chọn hệ điều hành điện thoại">
+              <button type="button" class="os-tab active" role="tab" aria-selected="true" data-os="android" id="os-btn-android">
+                Điện thoại Android (.APK)
+              </button>
+              <button type="button" class="os-tab" role="tab" aria-selected="false" data-os="ios" id="os-btn-ios">
+                iPhone — Bản TrollStore (.IPA)
+              </button>
+            </div>
+
+            <!-- ANDROID PANEL -->
+            <div class="os-panel active" id="os-panel-android" role="tabpanel">
+              <div class="dock-header">
+                <img src="./assets/app-icon-512.png" alt="Biểu tượng YeuTuBe" class="dock-app-icon" />
+                <div>
+                  <h2 class="dock-title">Bộ cài vĩnh viễn cho mọi máy Android</h2>
+                  <p class="dock-subtitle">Tải và bấm cài lần lượt 2 tệp dưới đây theo đúng thứ tự 1 rồi đến 2 (chưa tới 1 phút).</p>
+                </div>
+              </div>
+
+              <div class="dock-steps">
+                <a href="./downloads/1-MicroG-DangNhap.apk" download id="btn-dl-microg" class="dl-row">
+                  <span class="dl-step-num">1</span>
+                  <span class="dl-info">
+                    <strong class="dl-name">Tải tệp 1: Nền đăng nhập Google (MicroG)</strong>
+                    <span class="dl-meta">Bắt buộc cài tệp này trước tiên • 45 MB • Cài 1 lần duy nhất</span>
+                  </span>
+                  <span class="dl-action" id="status-microg">Tải tệp 1</span>
+                </a>
+
+                <a href="./downloads/2-YeuTuBe.apk" download id="btn-dl-yeutube" class="dl-row dl-row-primary">
+                  <span class="dl-step-num">2</span>
+                  <span class="dl-info">
+                    <strong class="dl-name">Tải tệp 2: Ứng dụng chính YeuTuBe</strong>
+                    <span class="dl-meta">Phiên bản v21.35.448 • Sạch quảng cáo, phát nhạc tắt màn hình • 217 MB</span>
+                  </span>
+                  <span class="dl-action" id="status-yeutube">Tải YeuTuBe</span>
+                </a>
+              </div>
+
+              <div class="dock-footer">
+                <span>Hỗ trợ mọi máy Android 8.0 trở lên (Xiaomi, Samsung, Oppo, Vivo, Realme...)</span>
+                <a href="#cai-dat" class="jump-guide-link">Xem 3 bước cài Android ↓</a>
+              </div>
+            </div>
+
+            <!-- IPHONE (TROLLSTORE) PANEL -->
+            <div class="os-panel" id="os-panel-ios" role="tabpanel">
+              <div class="dock-header">
+                <img src="./assets/app-icon-512.png" alt="Biểu tượng YeuTuBe iOS" class="dock-app-icon" />
+                <div>
+                  <h2 class="dock-title">Bản cài thẳng vĩnh viễn cho iPhone (TrollStore)</h2>
+                  <p class="dock-subtitle">Chỉ cần tải 1 tệp <code>.ipa</code> duy nhất, đăng nhập Gmail trực tiếp không cần MicroG, không bao giờ hết hạn 7 ngày.</p>
+                </div>
+              </div>
+
+              <div class="dock-steps">
+                <a href="./downloads/YeuTuBe-iOS.ipa" download id="btn-dl-ios" class="dl-row dl-row-primary">
+                  <span class="dl-step-num">iOS</span>
+                  <span class="dl-info">
+                    <strong class="dl-name">Tải tệp duy nhất: YeuTuBe-iOS.ipa</strong>
+                    <span class="dl-meta">Dành riêng cho máy cài được TrollStore (iOS 14.0 – 16.6.1 &amp; 17.0) • 155.2 MB • v21.38.2</span>
+                  </span>
+                  <span class="dl-action" id="status-ios">Tải bản iPhone</span>
+                </a>
+              </div>
+
+              <div class="ios-warning-strip">
+                <div>
+                  <strong>Quan trọng:</strong> Chỉ iPhone ở <strong>iOS 14.0 – 16.6.1</strong> (hoặc đúng <strong>iOS 17.0</strong>) mới bấm cài thẳng vĩnh viễn trên máy được. Máy iOS 17.0.1+ hoặc iOS 18 cần cài qua máy tính (Sideloadly) hoặc chứng chỉ riêng.
+                </div>
+                <a href="#cai-dat-iphone" class="check-ios-jump">Kiểm tra phiên bản iOS của bạn ↓</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE PHONE DEMO -->
+        <div class="hero-stage">
+          <div class="phone-frame" id="phone-mockup" data-screen="awake">
+            <div class="phone-notch" aria-hidden="true"></div>
+
+            <!-- AWAKE APP VIEW -->
+            <div class="screen-awake">
+              <div class="app-topbar">
+                <img src="./assets/header-dark.png" alt="YeuTuBe" class="mockup-logo" />
+                <div class="topbar-actions" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="1.8" fill="none"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M2 14c5 0 9 4 9 4M2 10c7 0 13 8 13 8"/></svg>
+                  <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                  <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="1.8" fill="none"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                </div>
+              </div>
+
+              <div class="video-viewport">
+                <div class="video-canvas">
+                  <img src="./assets/emblem-rgba.png" alt="" class="canvas-emblem" />
+                  <div class="equalizer" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                  <div class="adblock-toast">Đã tự động bỏ qua quảng cáo đầu video</div>
+                </div>
+                <div class="video-progress"><div class="video-progress-fill"></div></div>
+              </div>
+
+              <div class="video-details">
+                <h3 class="mock-vid-title">Tuyển tập Acoustic Đêm Khuya — Nghe liền mạch không quảng cáo cắt ngang</h3>
+                <p class="mock-vid-sub">TifoTeam Studio • 1,2 Tr lượt xem • Đang phát chất lượng 4K 60fps</p>
+
+                <div class="mock-pills">
+                  <span class="mock-pill">Thích • 48 N</span>
+                  <span class="mock-pill">Chia sẻ</span>
+                  <span class="mock-pill">Phát lên Tivi</span>
+                </div>
+
+                <div class="next-up-card">
+                  <div class="next-thumb"></div>
+                  <div class="next-text">
+                    <strong>Bản tin thể thao &amp; bình luận tâm điểm cuối tuần</strong>
+                    <span>Tự động phát tiếp • Không chèn quảng cáo giữa chừng</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- LOCKED SCREEN BACKGROUND PLAYBACK VIEW -->
+            <div class="screen-locked" aria-hidden="true">
+              <div class="lock-clock">01:35</div>
+              <div class="lock-date">Chủ Nhật, 27 tháng 12</div>
+
+              <div class="lock-media-card">
+                <div class="lock-media-top">
+                  <img src="./assets/app-icon-512.png" alt="" class="lock-mini-icon" />
+                  <span>YeuTuBe • Đang phát trong nền</span>
+                </div>
+                <div class="lock-media-body">
+                  <div>
+                    <strong class="lock-track">Tuyển tập Acoustic Đêm Khuya</strong>
+                    <span class="lock-artist">TifoTeam Studio</span>
+                  </div>
+                  <div class="equalizer small">
+                    <span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
+                <div class="lock-controls">
+                  <span>⏮</span>
+                  <span class="lock-pause">⏸</span>
+                  <span>⏭</span>
+                </div>
+              </div>
+
+              <p class="lock-hint">Màn hình đã tắt — âm thanh vẫn phát mượt, tiết kiệm pin OLED.</p>
+            </div>
+          </div>
+
+          <button type="button" class="toggle-screen-btn" id="toggle-lock-btn">
+            <span class="power-dot"></span>
+            <span id="toggle-lock-label">Bấm thử khóa màn hình điện thoại</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPARISON LEDGER -->
+    <section class="ledger-section" id="so-sanh">
+      <div class="container">
+        <div class="section-intro">
+          <h2 class="section-heading">Giữ trọn sự quen thuộc, bỏ đi mọi phiền toái.</h2>
+          <p class="section-desc">Không làm thay đổi thói quen sử dụng của bạn hay người lớn tuổi trong gia đình: mở lên là dùng ngay như ứng dụng gốc.</p>
+        </div>
+
+        <div class="comparison-table" role="table" aria-label="Bảng đối chiếu trải nghiệm">
+          <div class="comp-row comp-head" role="row">
+            <div class="comp-cell" role="columnheader">Tình huống sử dụng</div>
+            <div class="comp-cell muted-col" role="columnheader">Ứng dụng mặc định (Miễn phí)</div>
+            <div class="comp-cell highlight-col" role="columnheader">YeuTuBe (Bản TifoTeam)</div>
+          </div>
+
+          <div class="comp-row" role="row">
+            <div class="comp-cell" role="cell"><strong>Mở xem video hoặc tua nhanh</strong></div>
+            <div class="comp-cell muted-col" role="cell">Chờ 2 quảng cáo đầu video và quảng cáo cắt ngang mỗi 5–7 phút</div>
+            <div class="comp-cell highlight-col" role="cell">Vào thẳng nội dung tức thì, sạch 100% quảng cáo video lẫn banner</div>
+          </div>
+
+          <div class="comp-row" role="row">
+            <div class="comp-cell" role="cell"><strong>Tắt màn hình bỏ túi nghe nhạc, podcast</strong></div>
+            <div class="comp-cell muted-col" role="cell">Nhạc tự tắt ngay khi bấm nút nguồn hoặc thoát ra màn hình chính</div>
+            <div class="comp-cell highlight-col" role="cell">Phát nhạc nền liên tục khi tắt màn hình và hỗ trợ cửa sổ nổi thu nhỏ</div>
+          </div>
+
+          <div class="comp-row" role="row">
+            <div class="comp-cell" role="cell"><strong>Giao diện và thao tác hằng ngày</strong></div>
+            <div class="comp-cell muted-col" role="cell">Giao diện chuẩn quen thuộc</div>
+            <div class="comp-cell highlight-col" role="cell">Giữ nguyên 100% giao diện gốc, chỉ mang dấu ấn Logo YeuTuBe tinh gọn</div>
+          </div>
+
+          <div class="comp-row" role="row">
+            <div class="comp-cell" role="cell"><strong>Tài khoản Google và kết nối Tivi</strong></div>
+            <div class="comp-cell muted-col" role="cell">Đồng bộ lịch sử xem, kênh đăng ký và phát lên Smart TV</div>
+            <div class="comp-cell highlight-col" role="cell">Đăng nhập Gmail thật, đồng bộ 100% kênh đăng ký &amp; điều khiển YouTube Tivi</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANDROID INSTALLATION GUIDE -->
+    <section class="install-section" id="cai-dat">
+      <div class="container">
+        <div class="section-intro">
+          <h2 class="section-heading">Hướng dẫn cài đặt trên điện thoại Android</h2>
+          <p class="section-desc">Phù hợp với mọi dòng máy Android (Xiaomi, Samsung, Oppo, Vivo, Realme...). Cài một lần là dùng vĩnh viễn qua 3 bước sau:</p>
+        </div>
+
+        <ol class="steps-list">
+          <li class="step-card">
+            <div class="step-index">Bước 1</div>
+            <div class="step-content">
+              <h3>Cài đặt nền đăng nhập MicroG trước tiên</h3>
+              <p>Sau khi tải <strong>Tệp 1 (1-MicroG-DangNhap.apk)</strong> về máy, bạn chạm mở tệp từ thanh thông báo hoặc trong ứng dụng <em>Quản lý tệp → Tải xuống (Download)</em>.</p>
+              <div class="inline-tip">
+                <strong>Nếu máy hỏi quyền bảo mật:</strong> Bấm vào <em>Cài đặt</em> trên bảng thông báo rồi gạt bật nút <strong>Cho phép từ nguồn này</strong> (chỉ cần bật 1 lần đầu), sau đó bấm <strong>Cài đặt</strong>.
+              </div>
+            </div>
+          </li>
+
+          <li class="step-card">
+            <div class="step-index">Bước 2</div>
+            <div class="step-content">
+              <h3>Cài đặt ứng dụng chính YeuTuBe</h3>
+              <p>Mở tiếp <strong>Tệp 2 (2-YeuTuBe.apk)</strong> vừa tải và bấm <strong>Cài đặt</strong>. Ứng dụng sẽ tạo biểu tượng Pha lê Đỏ 3D mang tên <strong>YeuTuBe</strong> ngoài màn hình chính, chạy song song độc lập mà không làm mất YouTube cũ trên máy.</p>
+            </div>
+          </li>
+
+          <li class="step-card">
+            <div class="step-index">Bước 3</div>
+            <div class="step-content">
+              <h3>Mở YeuTuBe và đăng nhập tài khoản Google</h3>
+              <p>Mở <strong>YeuTuBe</strong> → chạm vào mục <em>Bạn (góc dưới bên phải) → Đăng nhập → Thêm tài khoản</em>. Đăng nhập Gmail của bạn một lần duy nhất để đồng bộ toàn bộ kênh đăng ký, danh sách phát và lịch sử xem.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- IPHONE (TROLLSTORE) VERSION CHECK & INSTALLATION GUIDE -->
+    <section class="ios-section" id="cai-dat-iphone">
+      <div class="container">
+        <div class="section-intro">
+          <h2 class="section-heading">Hướng dẫn cho iPhone (Cài vĩnh viễn qua TrollStore)</h2>
+          <p class="section-desc">Nếu iPhone của bạn đang ở các phiên bản iOS cũ hỗ trợ <strong>TrollStore</strong>, bạn chỉ cần tải 1 tệp <code>YeuTuBe-iOS.ipa</code> bấm cài thẳng trên máy và dùng vĩnh viễn y hệt Android!</p>
+        </div>
+
+        <div class="ios-layout">
+          <!-- LEFT: HOW TO CHECK IOS VERSION + INTERACTIVE CHECKER -->
+          <div class="ios-check-card">
+            <h3>1. Cách kiểm tra phiên bản iOS trên iPhone của bạn</h3>
+            <p class="ios-howto-text">
+              Trên iPhone, bạn mở <strong>Cài đặt (Settings)</strong> → chọn <strong>Cài đặt chung (General)</strong> → chọn <strong>Giới thiệu (About)</strong> → nhìn con số ở dòng <strong>Phiên bản iOS (iOS Version)</strong>.
+            </p>
+            <div class="inline-tip">
+              <strong>Mẹo xem Mã bản dựng:</strong> Nếu máy ghi <code>16.7</code>, bạn chạm nhẹ ngón tay 1 cái vào số <code>16.7</code> để hiện mã trong ngoặc — chỉ riêng bản <code>16.7 (20H18)</code> mới cài được TrollStore.
+            </div>
+
+            <!-- LIVE INTERACTIVE CHECKER -->
+            <div class="ios-checker-box">
+              <label for="ios-ver-input" class="checker-label">Nhập số iOS trên máy bạn để kiểm tra tự động:</label>
+              <div class="checker-input-row">
+                <input type="text" id="ios-ver-input" placeholder="Ví dụ: 16.5, 17.0, 17.4, 18.2..." autocomplete="off" />
+                <button type="button" id="ios-check-btn" class="checker-submit">Kiểm tra máy</button>
+              </div>
+              <div class="checker-presets" aria-label="Chọn nhanh phiên bản phổ biến">
+                <span>Thử nhanh:</span>
+                <button type="button" class="preset-chip" data-ver="15.8.3">iOS 15.8.3</button>
+                <button type="button" class="preset-chip" data-ver="16.5">iOS 16.5</button>
+                <button type="button" class="preset-chip" data-ver="16.6.1">iOS 16.6.1</button>
+                <button type="button" class="preset-chip" data-ver="16.7.8">iOS 16.7.8</button>
+                <button type="button" class="preset-chip" data-ver="17.0">iOS 17.0</button>
+                <button type="button" class="preset-chip" data-ver="18.2">iOS 18.2</button>
+              </div>
+              <div id="ios-check-result" class="checker-result" aria-live="polite"></div>
+            </div>
+
+            <!-- EXACT VERSION MATRIX -->
+            <div class="ios-matrix">
+              <div class="matrix-box ok">
+                <strong class="matrix-title ok-text">✓ Cài thẳng VĨNH VIỄN được (TrollStore)</strong>
+                <ul>
+                  <li>Từ <strong>iOS 14.0 (beta 2)</strong> đến hết <strong>iOS 16.6.1</strong></li>
+                  <li>Bản <strong>iOS 16.7 RC</strong> (mã bản dựng đúng <code>20H18</code>)</li>
+                  <li>Đúng phiên bản <strong>iOS 17.0</strong> tròn (mã <code>21A329</code> / <code>21A326</code>)</li>
+                </ul>
+              </div>
+
+              <div class="matrix-box warn">
+                <strong class="matrix-title warn-text">✕ KHÔNG cài được TrollStore vĩnh viễn</strong>
+                <ul>
+                  <li><strong>iOS 16.7.1 đến 16.7.10</strong> (trên iPhone 8, 8 Plus, iPhone X)</li>
+                  <li>Từ <strong>iOS 17.0.1 trở lên</strong> (17.1 – 17.7) và toàn bộ <strong>iOS 18+</strong></li>
+                  <li class="matrix-alt">Với các máy này: phải cắm máy tính cài qua <em>Sideloadly</em> (7 ngày gia hạn 1 lần) hoặc mua chứng chỉ Developer 1 năm.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: 3 STEPS FOR TROLLSTORE IPHONE -->
+          <div class="ios-steps-col">
+            <div class="step-card">
+              <div class="step-index ios-badge">iPhone • Bước 1</div>
+              <div class="step-content">
+                <h3>Đảm bảo máy đã có ứng dụng TrollStore</h3>
+                <p>Nếu iPhone của bạn nằm trong danh sách iOS hỗ trợ bên trái và đã có sẵn biểu tượng <strong>TrollStore</strong> trên màn hình thì chuyển thẳng sang Bước 2. Nếu chưa cài TrollStore, bạn làm theo hướng dẫn gốc chuẩn cho từng dòng chip tại <a href="https://ios.cfw.guide/installing-trollstore/" target="_blank" rel="noopener" class="text-link">ios.cfw.guide</a> (chỉ cài 1 lần duy nhất).</p>
+              </div>
+            </div>
+
+            <div class="step-card">
+              <div class="step-index ios-badge">iPhone • Bước 2</div>
+              <div class="step-content">
+                <h3>Tải tệp YeuTuBe-iOS.ipa bằng trình duyệt Safari</h3>
+                <p>Mở trang web này trên trình duyệt <strong>Safari</strong> của iPhone, bấm tải tệp <strong>YeuTuBe-iOS.ipa</strong> (155.2 MB • v21.38.2). Trên iPhone bạn chỉ cần duy nhất 1 tệp này, không cần cài thêm MicroG.</p>
+                <a href="./downloads/YeuTuBe-iOS.ipa" download class="inline-ipa-btn">Tải ngay YeuTuBe-iOS.ipa</a>
+              </div>
+            </div>
+
+            <div class="step-card">
+              <div class="step-index ios-badge">iPhone • Bước 3</div>
+              <div class="step-content">
+                <h3>Chia sẻ sang TrollStore và dùng vĩnh viễn</h3>
+                <p>Bấm vào mũi tên tải xuống trên thanh địa chỉ Safari → chạm vào tệp <code>YeuTuBe-iOS.ipa</code> → bấm nút <strong>Chia sẻ (Share)</strong> → chọn biểu tượng <strong>TrollStore</strong> → bấm <strong>Install</strong>. Ra màn hình chính mở <strong>YeuTuBe</strong>, đăng nhập Gmail và dùng vĩnh viễn không bao giờ bị thu hồi chứng chỉ!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEVICE SPECIFIC TROUBLESHOOTING TABS -->
+    <section class="troubleshoot-section" id="xu-ly-loi">
+      <div class="container">
+        <div class="section-intro">
+          <h2 class="section-heading">Mẹo tối ưu theo từng dòng máy &amp; xử lý nhanh</h2>
+          <p class="section-desc">Một số hãng điện thoại có chế độ tiết kiệm pin gắt hoặc chặn cửa sổ đăng nhập lần đầu. Chọn đúng hãng máy của bạn bên dưới nếu gặp vướng mắc:</p>
+        </div>
+
+        <div class="tabs-wrapper">
+          <div class="tabs-nav" role="tablist" aria-label="Chọn dòng điện thoại">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="xiaomi">Xiaomi / Redmi / POCO</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="samsung">Samsung Galaxy</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="oppo">Oppo / Realme / Vivo</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="login-err">Lỗi "Không thể kết nối máy chủ Google"</button>
+          </div>
+
+          <div class="tab-panel active" id="tab-xiaomi" role="tabpanel">
+            <h3>Thiết lập mượt 100% trên Xiaomi (MIUI &amp; HyperOS)</h3>
+            <ul class="clean-list">
+              <li><strong>Giữ phát nhạc nền không bị ngắt sau 15 phút tắt màn hình:</strong> Nhấn giữ biểu tượng <strong>YeuTuBe</strong> ngoài màn hình → chọn <em>Thông tin ứng dụng (i) → Tiết kiệm pin</em> → chọn <strong>Không hạn chế</strong>. Làm tương tự cho ứng dụng <strong>MicroG Settings</strong>.</li>
+              <li><strong>Khi bấm đăng nhập Gmail lần đầu:</strong> Nếu MicroG hỏi quyền <em>Hiển thị trên ứng dụng khác</em>, hãy gạt bật cho phép để cửa sổ xác thực Google mở lên mượt mà.</li>
+            </ul>
+          </div>
+
+          <div class="tab-panel" id="tab-samsung" role="tabpanel">
+            <h3>Thiết lập trên Samsung Galaxy (One UI)</h3>
+            <ul class="clean-list">
+              <li><strong>Khi Google Play Protect hoặc Bảo vệ tự động hỏi lúc cài APK:</strong> Bấm vào dòng <em>Chi tiết khác (More details) → Vẫn cài đặt (Install anyway)</em>. Nếu máy bật sẵn <em>Tự động chặn (Auto Blocker)</em> trong Cài đặt Bảo mật, hãy tạm tắt nút đó khi cài file APK rồi bật lại sau.</li>
+              <li><strong>Phát nhạc nền ổn định:</strong> Vào <em>Thông tin ứng dụng YeuTuBe → Pin</em> → chọn <strong>Không hạn chế (Unrestricted)</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="tab-panel" id="tab-oppo" role="tabpanel">
+            <h3>Thiết lập trên Oppo, Realme &amp; Vivo (ColorOS / FuntouchOS)</h3>
+            <ul class="clean-list">
+              <li><strong>Cho phép chạy dưới nền:</strong> Vào <em>Cài đặt → Ứng dụng → Quản lý ứng dụng → YeuTuBe (và MicroG) → Mức sử dụng pin</em> → Bật <strong>Cho phép hoạt động dưới nền</strong>.</li>
+              <li><strong>Khoá đa nhiệm (tuỳ chọn):</strong> Mở danh sách ứng dụng gần đây, bấm dấu 3 chấm trên thẻ YeuTuBe và chọn <em>Khoá</em> nếu bạn hay bấm nút "Đóng tất cả".</li>
+            </ul>
+          </div>
+
+          <div class="tab-panel" id="tab-login-err" role="tabpanel">
+            <h3>Cách xử lý khi đăng nhập Android báo "Không thể kết nối với máy chủ Google"</h3>
+            <ul class="clean-list">
+              <li><strong>Cách 1 (Hiệu quả ngay trên Xiaomi/Huawei):</strong> Mở ứng dụng <strong>MicroG Settings</strong> → vào <em>Privacy</em> tắt dòng <em>Authenticate with device registration</em>. Sau đó vào <em>Google Accounts → Add Google account</em> và bấm nút <strong>Huawei</strong> ở góc dưới (thay vì nút Sign in thường) để vào thẳng màn hình nhập Gmail.</li>
+              <li><strong>Cách 2 (Đổi sang 4G/5G trong 15 giây):</strong> Tạm tắt Wi-Fi, bật dữ liệu di động 4G/5G để đăng nhập xong tài khoản rồi bật lại Wi-Fi dùng vĩnh viễn.</li>
+              <li><strong>Cách 3 (Máy đăng nhập quá 100 tài khoản):</strong> Hệ điều hành Android giới hạn cứng tối đa 100 tài khoản trên 1 máy. Nếu máy bạn lưu quá 100 tài khoản Gmail/mạng xã hội trong <em>Cài đặt → Tài khoản &amp; đồng bộ</em>, chỉ cần gỡ bớt 2 tài khoản phụ không dùng tới là đăng nhập thành công ngay.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section" id="hoi-dap">
+      <div class="container faq-container">
+        <h2 class="section-heading">Câu hỏi thường gặp</h2>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Cài xong YeuTuBe rồi có xoá file bộ cài (.apk / .ipa) đi cho nhẹ máy được không?</summary>
+            <p>Xoá thoải mái! Sau khi biểu tượng YeuTuBe đã xuất hiện ngoài màn hình chính và đăng nhập xong, bạn có thể xoá tệp cài đặt đã tải về để giải phóng bộ nhớ máy.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Cài YeuTuBe có làm mất ứng dụng YouTube gốc có sẵn trên máy không?</summary>
+            <p>Trên <strong>Android</strong>, YeuTuBe chạy song song độc lập hoàn toàn với YouTube gốc. Trên <strong>iPhone (TrollStore)</strong>, nếu muốn cài song song hoặc nhận thông báo tốt nhất, bạn nên gỡ app YouTube tải từ App Store trước khi bấm Install bản <code>YeuTuBe-iOS.ipa</code> trong TrollStore.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Có điều khiển và phát video từ YeuTuBe lên Smart TV được không?</summary>
+            <p>Được 100% trên cả Android và iPhone. Bạn bấm biểu tượng Truyền màn hình (Cast) góc trên video khi chung mạng Wi-Fi, hoặc vào <em>Cài đặt YeuTuBe → Xem trên TV → Nhập mã TV (12 số)</em> để ghép nối cố định với mọi dòng Tivi Samsung, LG, Sony, TCL.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>iPhone của tôi đã lỡ nâng cấp lên iOS 17.5 hoặc iOS 18 thì có cách nào cài không?</summary>
+            <p>Vẫn dùng chính tệp <code>YeuTuBe-iOS.ipa</code> này được, nhưng không bấm cài thẳng vĩnh viễn trên máy qua TrollStore được. Bạn có thể cắm iPhone vào máy tính dùng phần mềm miễn phí <strong>Sideloadly</strong> để cài (7 ngày gia hạn 1 lần), hoặc dùng dịch vụ ký <strong>Chứng chỉ Apple Developer</strong> theo máy để cài trực tiếp dùng 1 năm.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="./assets/header-dark.png" alt="YeuTuBe" class="footer-logo" />
+        <p class="footer-credit">YeuTuBe sản phẩm viết bởi TifoTeam</p>
+      </div>
+      <div class="footer-note">
+        <p>Dự án tuỳ biến phi thương mại phục vụ trải nghiệm xem video cá nhân &amp; cộng đồng nội bộ TifoTeam.</p>
+        <p class="footer-ver">Bản Android (.apk) &amp; iPhone TrollStore (.ipa) • Phát hành nội bộ 2026</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
